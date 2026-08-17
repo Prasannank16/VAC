@@ -1,0 +1,32 @@
+import joblib
+import pandas as pd
+
+# Load model
+model = joblib.load("mobile_addiction_model.pkl")
+
+print("===== Mobile Addiction Prediction =====")
+
+age = int(input("Enter Age: "))
+daily_hours = float(input("Enter Daily Mobile Usage Hours: "))
+social_media = float(input("Enter Social Media Hours: "))
+gaming = float(input("Enter Gaming Hours: "))
+sleep = float(input("Enter Sleep Hours: "))
+
+# Create DataFrame with the same column names used during training
+user_data = pd.DataFrame({
+    "Age": [age],
+    "Daily_Hours": [daily_hours],
+    "Social_Media_Hours": [social_media],
+    "Gaming_Hours": [gaming],
+    "Sleep_Hours": [sleep]
+})
+
+# Predict
+result = model.predict(user_data)
+
+print("\nPrediction Result")
+
+if result[0] == 1:
+    print("The person is likely ADDICTED to mobile usage.")
+else:
+    print("The person is NOT addicted to mobile usage.")
